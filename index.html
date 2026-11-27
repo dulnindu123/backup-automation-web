@@ -1,0 +1,636 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem("color-scheme");
+      document.querySelector('meta[name="color-scheme"]').content = saved ?? "light dark";
+    } catch (_) {}
+  </script>
+  <title>VaultGuard Backup Automation — Enterprise SQL &amp; Windows Server Backup Platform</title>
+  <meta name="description" content="Automated SQL Server backups, index maintenance, cloud sync, and centralized SLA alerts. Global checkout via Stripe, Paddle/Lemon Squeezy, and PayPal with instant customer portals.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="modeBanner" class="mode-banner" role="status">
+    <strong>Interactive Sandbox Mode:</strong> Try full international checkout &amp; customer portal preview live. Connect your Stripe, Paddle/Lemon Squeezy, or PayPal links in <code>js/config.js</code> to go live.
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">VG</span>
+        <span>VaultGuard Backup</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#compare">Compare</a></li>
+          <li><a href="#portals">Portals</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <label class="visually-hidden" for="currencySelect">Display Currency</label>
+        <select id="currencySelect" class="currency-select" aria-label="Display Currency">
+          <option value="USD">USD ($)</option>
+          <option value="EUR">EUR (€)</option>
+          <option value="GBP">GBP (£)</option>
+          <option value="AUD">AUD (A$)</option>
+          <option value="LKR">LKR (Rs)</option>
+        </select>
+
+        <button type="button" class="btn btn-secondary" id="openPortalNavBtn">Customer Portal</button>
+
+        <button type="button" class="btn btn-ghost theme-toggle" id="themeToggleBtn" aria-label="Toggle color theme">
+          <span class="icon-light" aria-hidden="true">☀️</span>
+          <span class="icon-dark" aria-hidden="true">🌙</span>
+        </button>
+
+        <a class="btn btn-primary" href="#pricing">Buy Now</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Global Edition • Windows &amp; SQL Server</span>
+          <h1>Zero-Touch SQL &amp; Server Backup Automation Built for Reliability</h1>
+          <p class="hero-lead">
+            Automate SQL Server full &amp; differential backups, adaptive Windows Auth fallback, index reorganization, DBCC integrity checks, and verified cloud sync — with instant global licensing and self-service customer portals.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary btn-lg" href="#pricing">View Plans &amp; Buy Globally</a>
+            <button type="button" class="btn btn-secondary btn-lg" id="openPortalHeroBtn">Open Customer Portal</button>
+          </div>
+          <div class="trust-row">
+            <span>✓ 190+ Countries Supported</span>
+            <span>✓ Stripe • Paddle • PayPal</span>
+            <span>✓ Instant License Key</span>
+            <span>✓ 14-Day Money-Back Guarantee</span>
+          </div>
+        </div>
+
+        <aside class="telemetry-card" aria-label="Live backup telemetry preview">
+          <div class="telemetry-header">
+            <div>
+              <strong>SQL-PROD-01 • Fleet Monitor</strong>
+              <div style="font-size:0.82rem;color:var(--text-muted)">Automated Daily Maintenance &amp; Backup</div>
+            </div>
+            <span class="status-pill"><span class="status-dot" aria-hidden="true"></span>All Verified</span>
+          </div>
+
+          <div class="telemetry-list">
+            <div class="telemetry-item">
+              <div>
+                <strong>SQL Server Backup (.bak)</strong>
+                <small>Adaptive Windows Auth • Checksum Verified • 2.12 GB</small>
+              </div>
+              <span class="status-pill">PASS</span>
+            </div>
+            <div class="telemetry-item">
+              <div>
+                <strong>Index Maintenance &amp; DBCC CHECKDB</strong>
+                <small>10,051 MB DB • Zero Corruption • 4m 18s</small>
+              </div>
+              <span class="status-pill">CLEAN</span>
+            </div>
+            <div class="telemetry-item">
+              <div>
+                <strong>Cloud Sync &amp; TLS 1.2 Email Alert</strong>
+                <small>Offsite Cloud Upload • SLA Report Delivered</small>
+              </div>
+              <span class="status-pill">SYNCED</span>
+            </div>
+          </div>
+
+          <div class="telemetry-metrics">
+            <div class="metric-box">
+              <strong>99.98%</strong>
+              <span>Backup SLA</span>
+            </div>
+            <div class="metric-box">
+              <strong>&lt; 5 min</strong>
+              <span>Setup Time</span>
+            </div>
+            <div class="metric-box">
+              <strong>190+</strong>
+              <span>Countries</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>Everything Your IT Team Needs — Automated End to End</h2>
+          <p>Engineered for Windows Server and Microsoft SQL Server environments where missed backups or silent corruption are never an option.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">🗄️</div>
+            <h3>Adaptive SQL Server Backups</h3>
+            <p>Full, differential, and transaction log backups with compression, checksum verification, and automatic Windows Authentication fallback.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">⚙️</div>
+            <h3>Smart Index &amp; DBCC Maintenance</h3>
+            <p>Automatically reorganizes or rebuilds fragmented indexes and runs scheduled DBCC CHECKDB integrity verification safely within quiet windows.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">☁️</div>
+            <h3>Verified Cloud &amp; Offsite Sync</h3>
+            <p>Encrypted offsite backup uploads with retention pruning, storage health thresholds, and weekly executive `.xlsx` reports.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">🔔</div>
+            <h3>Centralized SLA &amp; Alerting</h3>
+            <p>Instant TLS 1.2 email alerts on failures, overdue servers, or low disk space — zero sensitive SMTP credentials exposed on client machines.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">🔐</div>
+            <h3>Zero-Client-Secrets Security</h3>
+            <p>Isolated customer routing, signed policies, and tamper-evident audit logging keep multi-server and MSP deployments cleanly separated.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">🌍</div>
+            <h3>Global Billing &amp; Self-Service Portal</h3>
+            <p>Instant license delivery, VAT/GST-compliant international invoices, seat upgrades, and download management from one portal.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Simple International Pricing</h2>
+          <p>Pay in your preferred currency via Stripe, Paddle / Lemon Squeezy (VAT &amp; GST handled automatically), or PayPal. Cancel or upgrade anytime.</p>
+        </div>
+
+        <div class="billing-controls">
+          <div class="segmented" role="group" aria-label="Billing interval">
+            <button type="button" id="billMonthlyBtn" aria-pressed="true">Monthly</button>
+            <button type="button" id="billAnnualBtn" aria-pressed="false">Annual</button>
+          </div>
+          <span class="save-badge">Save 20% on Annual</span>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="plan-card" data-plan="starter">
+            <h3>Starter</h3>
+            <p class="plan-desc">Essential automated SQL &amp; server backups with instant email alerts for small businesses.</p>
+            <div class="plan-price">
+              <span class="plan-amount" data-price="starter">$29</span>
+              <span class="plan-period">/month</span>
+            </div>
+            <div class="plan-billing-note" data-note="starter">Billed monthly • Up to 2 servers</div>
+            <ul class="plan-features">
+              <li><span class="check" aria-hidden="true">✓</span> Up to 2 Windows / SQL Servers</li>
+              <li><span class="check" aria-hidden="true">✓</span> Automated Daily SQL &amp; File Backups</li>
+              <li><span class="check" aria-hidden="true">✓</span> Adaptive Windows Auth &amp; Checksum Verify</li>
+              <li><span class="check" aria-hidden="true">✓</span> Instant Failure &amp; Disk Email Alerts</li>
+              <li><span class="check" aria-hidden="true">✓</span> Customer Download &amp; Billing Portal</li>
+            </ul>
+            <button type="button" class="btn btn-secondary btn-full buy-plan-btn" data-plan-id="starter">Choose Starter</button>
+          </article>
+
+          <article class="plan-card featured" data-plan="pro">
+            <span class="plan-ribbon">Most Popular</span>
+            <h3>Pro</h3>
+            <p class="plan-desc">Full SQL maintenance, cloud sync verification, fleet reporting, and priority support.</p>
+            <div class="plan-price">
+              <span class="plan-amount" data-price="pro">$79</span>
+              <span class="plan-period">/month</span>
+            </div>
+            <div class="plan-billing-note" data-note="pro">Billed monthly • Up to 10 servers</div>
+            <ul class="plan-features">
+              <li><span class="check" aria-hidden="true">✓</span> Up to 10 Windows / SQL Servers</li>
+              <li><span class="check" aria-hidden="true">✓</span> Everything in Starter + Cloud Sync</li>
+              <li><span class="check" aria-hidden="true">✓</span> Automated Index Reorg/Rebuild &amp; DBCC CHECKDB</li>
+              <li><span class="check" aria-hidden="true">✓</span> Weekly Executive Excel (.xlsx) Reports</li>
+              <li><span class="check" aria-hidden="true">✓</span> Central SLA Monitoring &amp; Priority Support</li>
+            </ul>
+            <button type="button" class="btn btn-primary btn-full buy-plan-btn" data-plan-id="pro">Choose Pro</button>
+          </article>
+
+          <article class="plan-card" data-plan="enterprise">
+            <h3>Enterprise</h3>
+            <p class="plan-desc">Dedicated multi-tenant isolation, custom SLA alerts, audit exports, and 24/7 engineering.</p>
+            <div class="plan-price">
+              <span class="plan-amount" data-price="enterprise">$199</span>
+              <span class="plan-period">/month</span>
+            </div>
+            <div class="plan-billing-note" data-note="enterprise">Billed monthly • Unlimited servers</div>
+            <ul class="plan-features">
+              <li><span class="check" aria-hidden="true">✓</span> Unlimited Servers &amp; Multi-Site Fleet</li>
+              <li><span class="check" aria-hidden="true">✓</span> Everything in Pro + MSP Tenant Isolation</li>
+              <li><span class="check" aria-hidden="true">✓</span> Tamper-Evident Audit Ledger &amp; Compliance Exports</li>
+              <li><span class="check" aria-hidden="true">✓</span> Custom Remote Onboarding &amp; Dedicated Engineer</li>
+              <li><span class="check" aria-hidden="true">✓</span> Purchase Order / Wire / Global VAT Invoicing</li>
+            </ul>
+            <button type="button" class="btn btn-secondary btn-full buy-plan-btn" data-plan-id="enterprise">Choose Enterprise</button>
+          </article>
+        </div>
+
+        <div class="gateway-strip" aria-label="Supported global payment gateways">
+          <span class="gateway-chip">💳 Stripe Global (Cards, Apple Pay, Google Pay, SEPA)</span>
+          <span class="gateway-chip">🌍 Paddle / Lemon Squeezy (190+ Countries Tax/VAT)</span>
+          <span class="gateway-chip">🅿️ PayPal Worldwide</span>
+          <span class="gateway-chip">🔒 256-bit TLS Hosted Checkout</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESPONSIVE COMPARISON TABLE -->
+    <section id="compare" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>Compare Plans</h2>
+          <p>Full transparency across every technical capability and support tier.</p>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="compare-caption" class="table-wrapper">
+          <table class="compare-table">
+            <caption id="compare-caption">VaultGuard Backup Automation Plan Comparison</caption>
+            <thead>
+              <tr>
+                <th scope="col">Capability</th>
+                <th scope="col">Starter</th>
+                <th scope="col">Pro</th>
+                <th scope="col">Enterprise</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Licensed Servers</th>
+                <td>Up to 2</td>
+                <td>Up to 10</td>
+                <td>Unlimited</td>
+              </tr>
+              <tr>
+                <th scope="row">SQL Backup + Adaptive Windows Auth</th>
+                <td>Included</td>
+                <td>Included</td>
+                <td>Included</td>
+              </tr>
+              <tr>
+                <th scope="row">Index Reorg/Rebuild &amp; DBCC CHECKDB</th>
+                <td>—</td>
+                <td>Included</td>
+                <td>Included</td>
+              </tr>
+              <tr>
+                <th scope="row">Offsite Cloud Sync &amp; Retention</th>
+                <td>Local / NAS</td>
+                <td>Cloud + NAS</td>
+                <td>Multi-Cloud + NAS</td>
+              </tr>
+              <tr>
+                <th scope="row">Weekly Excel (.xlsx) Fleet Reports</th>
+                <td>—</td>
+                <td>Included</td>
+                <td>Custom Branded</td>
+              </tr>
+              <tr>
+                <th scope="row">International Billing &amp; Customer Portal</th>
+                <td>Stripe / Paddle / PayPal</td>
+                <td>Stripe / Paddle / PayPal</td>
+                <td>All + PO / Wire</td>
+              </tr>
+              <tr>
+                <th scope="row">Support SLA</th>
+                <td>Email (24h)</td>
+                <td>Priority (4h)</td>
+                <td>24/7 Dedicated</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTALS HUB -->
+    <section id="portals" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Customer &amp; Billing Portals</h2>
+          <p>Manage licenses, download the latest installer, update payment cards, or download international VAT invoices anytime.</p>
+        </div>
+
+        <div class="portals-grid">
+          <article class="portal-card">
+            <div>
+              <h3>🔑 Customer License &amp; Download Portal</h3>
+              <p>Access your active license keys, download the signed Windows installer package, inspect connected servers, and manage seats.</p>
+            </div>
+            <div class="portal-actions">
+              <button type="button" class="btn btn-primary" id="openPortalCardBtn">Sign In to Portal</button>
+            </div>
+          </article>
+
+          <article class="portal-card">
+            <div>
+              <h3>💳 Self-Service Billing Portal</h3>
+              <p>Update credit cards, switch between Monthly &amp; Annual billing, download VAT/GST invoices, or cancel your subscription directly via our payment partners.</p>
+            </div>
+            <div class="portal-actions">
+              <button type="button" class="btn btn-secondary portal-external-btn" data-portal="stripe">Stripe Portal</button>
+              <button type="button" class="btn btn-secondary portal-external-btn" data-portal="paddle">Paddle / LS Orders</button>
+              <button type="button" class="btn btn-secondary portal-external-btn" data-portal="paypal">PayPal Autopay</button>
+            </div>
+          </article>
+
+          <article class="portal-card">
+            <div>
+              <h3>🏢 Enterprise &amp; MSP Volume Portal</h3>
+              <p>Need 25+ servers, multi-customer isolation, or formal Purchase Order / Wire Transfer invoicing? Request a tailored enterprise package.</p>
+            </div>
+            <div class="portal-actions">
+              <button type="button" class="btn btn-secondary" id="openQuoteBtn">Request Enterprise Quote</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>Frequently Asked Questions</h2>
+          <p>Answers on international payments, licensing, and server compatibility.</p>
+        </div>
+
+        <div class="faq-list">
+          <details>
+            <summary>Can customers buy from any country in their local currency?</summary>
+            <p>Yes. Stripe supports 135+ currencies and major international cards, Apple Pay, and Google Pay. Paddle / Lemon Squeezy acts as Merchant of Record across 190+ countries and automatically handles local VAT, GST, and sales tax invoicing. PayPal covers 200+ global markets.</p>
+          </details>
+          <details>
+            <summary>How is payment security handled on a GitHub Pages website?</summary>
+            <p>Zero payment card data or secret API keys ever touch our frontend code. All payments execute exclusively inside PCI-DSS Level 1 hosted checkout pages provided by Stripe, Paddle/Lemon Squeezy, or PayPal.</p>
+          </details>
+          <details>
+            <summary>Which Windows &amp; SQL Server versions are supported?</summary>
+            <p>Windows Server 2016, 2019, 2022, and 2025 (x64) with Microsoft SQL Server 2014 through 2022 (Express, Standard, and Enterprise editions), supporting both SQL Auth and automatic Windows Authentication fallback.</p>
+          </details>
+          <details>
+            <summary>How quickly do I receive my license key and installer?</summary>
+            <p>Immediately after checkout completes, your license key and installer download become available inside the Customer Portal and are emailed to your billing address.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>VaultGuard Backup Automation</strong> • International Commercial Portal
+      </div>
+      <div>
+        Hosted securely on GitHub Pages • PCI-DSS Hosted Gateways (Stripe, Paddle/Lemon Squeezy, PayPal)
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       MODAL 1: INTERNATIONAL CHECKOUT DIALOG (native <dialog> + closedby="any")
+       ====================================================================== -->
+  <dialog id="checkoutDialog" closedby="any" aria-labelledby="checkoutTitle">
+    <div class="dialog-header">
+      <h1 id="checkoutTitle">Complete International Checkout</h1>
+      <form method="dialog">
+        <button type="submit" class="btn btn-ghost" aria-label="Close checkout dialog">✕</button>
+      </form>
+    </div>
+
+    <form id="checkoutForm" novalidate>
+      <div class="dialog-body">
+        <div class="order-summary" aria-live="polite">
+          <div class="order-row">
+            <span>Selected Plan</span>
+            <strong id="coPlanName">Pro (Monthly)</strong>
+          </div>
+          <div class="order-row">
+            <span>Server Allowance</span>
+            <span id="coServers">Up to 10 Windows / SQL Servers</span>
+          </div>
+          <div class="order-row">
+            <span>Tax / VAT</span>
+            <span>Calculated at hosted gateway</span>
+          </div>
+          <div class="order-row order-total">
+            <span>Estimated Total</span>
+            <span id="coTotal">$79 / mo</span>
+          </div>
+        </div>
+
+        <fieldset style="border:0;padding:0;margin:0;display:grid;gap:0.5rem;">
+          <legend style="font-weight:700;font-size:0.92rem;margin-bottom:0.25rem;">Select International Payment Gateway</legend>
+          <div class="gateway-options">
+            <label class="gateway-option">
+              <input type="radio" name="gateway" value="stripe" checked>
+              <div>
+                <strong>Stripe Global</strong> <span class="save-badge">Cards • Apple Pay • Google Pay</span>
+                <div style="font-size:0.83rem;color:var(--text-muted)">135+ currencies, instant receipts &amp; Stripe Customer Portal.</div>
+              </div>
+            </label>
+            <label class="gateway-option">
+              <input type="radio" name="gateway" value="paddle">
+              <div>
+                <strong>Paddle / Lemon Squeezy</strong> <span class="save-badge">Global VAT/GST Auto-Handled</span>
+                <div style="font-size:0.83rem;color:var(--text-muted)">Merchant of Record across 190+ countries with automatic tax invoices.</div>
+              </div>
+            </label>
+            <label class="gateway-option">
+              <input type="radio" name="gateway" value="paypal">
+              <div>
+                <strong>PayPal Worldwide</strong> <span class="save-badge">200+ Markets</span>
+                <div style="font-size:0.83rem;color:var(--text-muted)">Pay with PayPal balance or international debit/credit cards.</div>
+              </div>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="coEmail">Work / Billing Email</label>
+          <span id="coEmailHint" class="hint">Format: admin@company.com (license key will be bound to this email)</span>
+          <input
+            type="email"
+            id="coEmail"
+            name="email"
+            required
+            autocomplete="email"
+            aria-describedby="coEmailHint"
+            data-error="coEmailError"
+            placeholder="admin@company.com"
+          >
+          <div id="coEmailError" class="error-msg">
+            <span role="img" aria-label="Error">❌</span> Enter a valid billing email address (e.g. admin@company.com).
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="coCompany">Company / Organization Name</label>
+          <span id="coCompanyHint" class="hint">Appears on your license certificate and invoice</span>
+          <input
+            type="text"
+            id="coCompany"
+            name="company"
+            required
+            minlength="2"
+            autocomplete="organization"
+            aria-describedby="coCompanyHint"
+            data-error="coCompanyError"
+            placeholder="Acme Logistics Ltd"
+          >
+          <div id="coCompanyError" class="error-msg">
+            <span role="img" aria-label="Error">❌</span> Please enter your company or organization name (at least 2 characters).
+          </div>
+        </div>
+
+        <div id="coDemoNotice" class="notice-box" style="display:none;"></div>
+      </div>
+
+      <div class="dialog-footer">
+        <button type="button" class="btn btn-secondary" id="coCancelBtn">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="coSubmitBtn">Proceed to Secure Payment →</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ======================================================================
+       MODAL 2: CUSTOMER LICENSE & BILLING PORTAL DIALOG
+       ====================================================================== -->
+  <dialog id="portalDialog" closedby="any" aria-labelledby="portalTitle">
+    <div class="dialog-header">
+      <h1 id="portalTitle">Customer License &amp; Billing Portal</h1>
+      <form method="dialog">
+        <button type="submit" class="btn btn-ghost" aria-label="Close customer portal">✕</button>
+      </form>
+    </div>
+
+    <div class="dialog-body">
+      <!-- Sign-in View -->
+      <form id="portalLoginForm" novalidate>
+        <p style="margin:0 0 1rem;color:var(--text-muted);font-size:0.93rem;">
+          Sign in with your billing email to manage licenses, downloads, and invoices. (Pre-filled with demo account for instant preview.)
+        </p>
+        <div class="field" style="margin-bottom:1rem;">
+          <label for="portalEmail">Billing Email</label>
+          <span id="portalEmailHint" class="hint">Try demo@vaultguard.io or any email you used in sandbox checkout</span>
+          <input
+            type="email"
+            id="portalEmail"
+            required
+            autocomplete="email"
+            aria-describedby="portalEmailHint"
+            data-error="portalEmailError"
+            value="demo@vaultguard.io"
+          >
+          <div id="portalEmailError" class="error-msg">
+            <span role="img" aria-label="Error">❌</span> Enter a valid email address to access the portal.
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Access Customer Portal</button>
+      </form>
+
+      <!-- Authenticated Dashboard View -->
+      <div id="portalDashboard" style="display:none;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;margin-bottom:1rem;">
+          <div>
+            <strong id="portalUserEmail">demo@vaultguard.io</strong>
+            <div style="font-size:0.82rem;color:var(--text-muted)" id="portalUserOrg">Demo Enterprise Account</div>
+          </div>
+          <button type="button" class="btn btn-ghost" id="portalSignOutBtn">Sign Out</button>
+        </div>
+
+        <div class="portal-tabs" role="tablist" aria-label="Customer portal sections">
+          <button type="button" class="portal-tab" role="tab" aria-selected="true" data-tab="licenses">Licenses</button>
+          <button type="button" class="portal-tab" role="tab" aria-selected="false" data-tab="downloads">Downloads</button>
+          <button type="button" class="portal-tab" role="tab" aria-selected="false" data-tab="billing">Billing &amp; Invoices</button>
+        </div>
+
+        <div id="tabLicenses" class="portal-panel" style="margin-top:1rem;display:grid;gap:0.85rem;"></div>
+
+        <div id="tabDownloads" class="portal-panel" style="margin-top:1rem;display:none;">
+          <div class="license-box">
+            <strong>BackupAutomation v5.0 — Windows Server Installer Package</strong>
+            <span style="font-size:0.86rem;color:var(--text-muted)">SHA-256 Verified • Windows Server 2016–2025 (x64) • SQL Server 2014–2022</span>
+            <div class="portal-actions">
+              <button type="button" class="btn btn-primary" id="downloadManifestBtn">Download Release Manifest (.json)</button>
+              <a class="btn btn-secondary" href="PAYMENT_SETUP_GUIDE.md" target="_blank" rel="noopener">Deployment Guide</a>
+            </div>
+          </div>
+        </div>
+
+        <div id="tabBilling" class="portal-panel" style="margin-top:1rem;display:none;">
+          <div class="license-box">
+            <strong>Hosted Billing &amp; Tax Invoices</strong>
+            <span style="font-size:0.86rem;color:var(--text-muted)">Manage cards, VAT/GST details, or cancel subscription securely in your payment gateway's hosted portal.</span>
+            <div class="portal-actions">
+              <button type="button" class="btn btn-secondary portal-external-btn" data-portal="stripe">Open Stripe Billing Portal</button>
+              <button type="button" class="btn btn-secondary portal-external-btn" data-portal="paddle">Open Paddle / LS Orders</button>
+              <button type="button" class="btn btn-secondary portal-external-btn" data-portal="paypal">Open PayPal Autopay</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ======================================================================
+       MODAL 3: ENTERPRISE QUOTE DIALOG
+       ====================================================================== -->
+  <dialog id="quoteDialog" closedby="any" aria-labelledby="quoteTitle">
+    <div class="dialog-header">
+      <h1 id="quoteTitle">Request Enterprise / MSP Quote</h1>
+      <form method="dialog">
+        <button type="submit" class="btn btn-ghost" aria-label="Close quote dialog">✕</button>
+      </form>
+    </div>
+    <form id="quoteForm" novalidate>
+      <div class="dialog-body">
+        <div class="field">
+          <label for="qEmail">Business Email</label>
+          <span id="qEmailHint" class="hint">Format: name@company.com</span>
+          <input type="email" id="qEmail" required autocomplete="email" aria-describedby="qEmailHint" data-error="qEmailError">
+          <div id="qEmailError" class="error-msg"><span role="img" aria-label="Error">❌</span> Enter a valid business email.</div>
+        </div>
+        <div class="field">
+          <label for="qServers">Estimated Server Count</label>
+          <select id="qServers" required>
+            <option value="10-25">10 – 25 Servers</option>
+            <option value="25-100">25 – 100 Servers</option>
+            <option value="100+">100+ Servers (MSP / Global)</option>
+          </select>
+        </div>
+        <div id="qSuccess" class="notice-box" style="display:none;"></div>
+      </div>
+      <div class="dialog-footer">
+        <button type="button" class="btn btn-secondary" id="qCancelBtn">Close</button>
+        <button type="submit" class="btn btn-primary">Send Quote Request</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
