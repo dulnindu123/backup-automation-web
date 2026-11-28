@@ -1,25 +1,51 @@
 ﻿(() => {
   const cfg = window.VAULTGUARD_CONFIG;
   const state = {
-    billing: "monthly", // "monthly" | "annual"
+    billing: "monthly",
     currency: "USD",
     selectedPlan: "pro",
     portalUser: null
   };
 
   /* ------------------------------------------------------------------------
-     1. Dark Mode Toggle (modern-web-guidance: dark-mode-toggle)
+     0. Non-blocking Toast Notifications (replaces browser alert())
+     ------------------------------------------------------------------------ */
+  const toastContainer = document.getElementById("toastContainer");
+  const showToast = (message) => {
+    const el = document.createElement("div");
+    el.className = "toast";
+    el.innerHTML = `<span>${message}</span>`;
+    toastContainer.append(el);
+    setTimeout(() => el.remove(), 4500);
+  };
+
+  /* ------------------------------------------------------------------------
+     1. Mobile Navigation Toggle
+     ------------------------------------------------------------------------ */
+  const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+  const mobileNav = document.getElementById("mobileNav");
+  mobileMenuBtn?.addEventListener("click", () => {
+    const isOpen = mobileNav.classList.toggle("open");
+    mobileMenuBtn.setAttribute("aria-expanded", String(isOpen));
+  });
+  mobileNav?.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      mobileNav.classList.remove("open");
+      mobileMenuBtn.setAttribute("aria-expanded", "false");
+    });
+  });
+
+  /* ------------------------------------------------------------------------
+     2. Dark Mode Toggle (modern-web-guidance: dark-mode-toggle)
      ------------------------------------------------------------------------ */
   const metaColorScheme = document.querySelector('meta[name="color-scheme"]');
   const themeBtn = document.getElementById("themeToggleBtn");
 
   const getSystemScheme = () =>
     window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-
   const getStoredScheme = () => {
     try { return localStorage.getItem("color-scheme"); } catch (_) { return null; }
   };
-
   const applyMetaScheme = (val) => {
     metaColorScheme.content = val || "light dark";
   };
@@ -45,7 +71,56 @@
   });
 
   /* ------------------------------------------------------------------------
-     2. Dialog Light-Dismiss Fallback (modern-web-guidance: light-dismiss-a-dialog)
+     3. Interactive Hero Console Logs
+     ------------------------------------------------------------------------ */
+  const consoleSamples = {
+    backup: [
+      ["02:00:01", "INFO", "Connecting to SQL-PROD-01 (Adaptive Windows Auth)..."],
+      ["02:00:04", "OK", "Connected: SQL Server 2019 Standard (x64)"],
+      ["02:00:05", "INFO", "Starting FULL compressed backup [ERP_Production]..."],
+      ["02:02:48", "OK", "Backup written: 2.12 GB (COMPRESSION, CHECKSUM)"],
+      ["02:03:12", "OK", "RESTORE VERIFYONLY passed — 0 page errors"],
+      ["02:03:14", "OK", "TLS 1.2 summary report delivered"]
+    ],
+    maint: [
+      ["02:10:00", "INFO", "Scanning index fragmentation (> 10% threshold)..."],
+      ["02:10:08", "INFO", "Found 14 fragmented indexes across 10,051 MB DB"],
+      ["02:12:41", "OK", "Reorganized 11 indexes • Rebuilt 3 indexes"],
+      ["02:14:18", "OK", "DBCC CHECKDB (PHYSICAL_ONLY): 0 allocation errors"],
+      ["02:14:20", "OK", "Statistics updated • Maintenance window complete"]
+    ],
+    sync: [
+      ["02:15:00", "INFO", "Hashing backup archive (SHA-256)..."],
+      ["02:15:04", "OK", "Digest: 9f4c...b812 verified locally"],
+      ["02:15:05", "INFO", "Uploading encrypted archive to offsite cloud vault..."],
+      ["02:17:22", "OK", "Offsite upload verified • Retention pruned (> 30d)"],
+      ["02:17:23", "OK", "Weekly Excel fleet report queue updated"]
+    ]
+  };
+
+  const consoleOutput = document.getElementById("consoleOutput");
+  const renderConsole = (key) => {
+    const rows = consoleSamples[key] || consoleSamples.backup;
+    consoleOutput.innerHTML = rows.map(([time, level, msg]) => `
+      <div class="log-line">
+        <span class="log-time">${time}</span>
+        <span class="${level === "OK" ? "log-ok" : "log-info"}">[${level}]</span>
+        <span>${msg}</span>
+      </div>
+    `).join("");
+  };
+
+  document.querySelectorAll(".console-tab").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      document.querySelectorAll(".console-tab").forEach((t) => t.setAttribute("aria-selected", "false"));
+      tab.setAttribute("aria-selected", "true");
+      renderConsole(tab.dataset.log);
+    });
+  });
+  renderConsole("backup");
+
+  /* ------------------------------------------------------------------------
+     4. Dialog Light-Dismiss Fallback (modern-web-guidance: light-dismiss-a-dialog)
      ------------------------------------------------------------------------ */
   if (!("closedBy" in HTMLDialogElement.prototype)) {
     const outside = (e, dialog) => {
@@ -62,13 +137,11 @@
   }
 
   for (const dialog of document.querySelectorAll("dialog")) {
-    dialog.addEventListener("close", () => {
-      dialog.returnValue = "";
-    });
+    dialog.addEventListener("close", () => { dialog.returnValue = ""; });
   }
 
   /* ------------------------------------------------------------------------
-     3. Accessible :user-invalid ARIA Sync (modern-web-guidance: validate-input-after-interaction)
+     5. Accessible :user-invalid ARIA Sync (modern-web-guidance)
      ------------------------------------------------------------------------ */
   const announcer = document.createElement("div");
   announcer.setAttribute("aria-live", "polite");
@@ -91,22 +164,15 @@
     else el.removeAttribute("aria-describedby");
   };
 
-  const spokenText = (node) => {
-    const copy = node.cloneNode(true);
-    copy.querySelectorAll('[aria-hidden="true"]').forEach((n) => n.remove());
-    copy.querySelectorAll('[role="img"][aria-label]').forEach((n) => n.replaceWith(`${n.getAttribute("aria-label")}: `));
-    return copy.textContent.replace(/\s+/g, " ").trim();
-  };
-
   const announceError = (el) => {
     const error = document.getElementById(el.dataset.error);
     if (!error) return;
-    const label = el.labels?.[0] ? `${spokenText(el.labels[0])}: ` : "";
+    const label = el.labels?.[0] ? `${el.labels[0].textContent.trim()}: ` : "";
     clearTimeout(announceTimer);
     announcer.textContent = "";
     announcedField = el;
     announceTimer = setTimeout(() => {
-      announcer.textContent = label + spokenText(error);
+      announcer.textContent = label + error.textContent.trim();
     }, 450);
   };
 
@@ -148,7 +214,7 @@
   }, true);
 
   /* ------------------------------------------------------------------------
-     4. Pricing & International Currency Rendering
+     6. Pricing, Currency & Interactive Server Recommender
      ------------------------------------------------------------------------ */
   const formatPrice = (usdAmount) => {
     const c = cfg.currencies[state.currency] || cfg.currencies.USD;
@@ -173,6 +239,9 @@
   const billMonthlyBtn = document.getElementById("billMonthlyBtn");
   const billAnnualBtn = document.getElementById("billAnnualBtn");
   const currencySelect = document.getElementById("currencySelect");
+  const serverSlider = document.getElementById("serverSlider");
+  const serverCountVal = document.getElementById("serverCountVal");
+  const recommendedHint = document.getElementById("recommendedHint");
 
   billMonthlyBtn.addEventListener("click", () => {
     state.billing = "monthly";
@@ -193,16 +262,36 @@
     renderPrices();
   });
 
-  if (!cfg.demoMode) {
-    document.getElementById("modeBanner")?.remove();
-  }
+  const updateRecommendation = (count) => {
+    const rec = count <= 2 ? "starter" : count <= 10 ? "pro" : "enterprise";
+    serverCountVal.textContent = count >= 30 ? "30+" : String(count);
+    recommendedHint.textContent = `Recommended: ${cfg.plans[rec].name}`;
+    document.querySelectorAll(".plan-card").forEach((card) => {
+      const isRec = card.dataset.plan === rec;
+      card.classList.toggle("recommended", isRec);
+      const btn = card.querySelector(".buy-plan-btn");
+      btn.classList.toggle("btn-primary", isRec);
+      btn.classList.toggle("btn-secondary", !isRec);
+      const existingTag = card.querySelector(".plan-tag");
+      if (isRec && !existingTag) {
+        const tag = document.createElement("span");
+        tag.className = "plan-tag";
+        tag.textContent = "Recommended";
+        card.prepend(tag);
+      } else if (!isRec && existingTag) {
+        existingTag.remove();
+      }
+    });
+  };
+
+  serverSlider.addEventListener("input", (e) => updateRecommendation(Number(e.target.value)));
 
   /* ------------------------------------------------------------------------
-     5. Checkout Modal & International Gateway Dispatch
+     7. Checkout Modal & International Gateway Dispatch
      ------------------------------------------------------------------------ */
   const checkoutDialog = document.getElementById("checkoutDialog");
   const checkoutForm = document.getElementById("checkoutForm");
-  const coDemoNotice = document.getElementById("coDemoNotice");
+  const coResultBox = document.getElementById("coResultBox");
 
   const openCheckout = (planId) => {
     state.selectedPlan = planId;
@@ -215,7 +304,7 @@
       `${plan.name} (${state.billing === "annual" ? "Annual -20%" : "Monthly"})`;
     document.getElementById("coServers").textContent = plan.servers;
     document.getElementById("coTotal").textContent = `${formatPrice(totalUsd)} ${suffix}`;
-    coDemoNotice.style.display = "none";
+    coResultBox.style.display = "none";
     checkoutDialog.showModal();
   };
 
@@ -225,7 +314,7 @@
 
   document.getElementById("coCancelBtn").addEventListener("click", () => checkoutDialog.close());
 
-  const saveDemoLicense = (email, company, planId, gatewayKey) => {
+  const saveLicense = (email, company, planId, gatewayKey) => {
     const rand = Math.random().toString(36).slice(2, 6).toUpperCase() + "-" +
       Math.random().toString(36).slice(2, 6).toUpperCase();
     const record = {
@@ -265,14 +354,13 @@
       return;
     }
 
-    // Interactive Sandbox Checkout Flow
-    const lic = saveDemoLicense(email, company, state.selectedPlan, gatewayKey);
-    coDemoNotice.innerHTML = `
-      <strong>Sandbox Payment Approved via ${lic.gateway}!</strong><br>
-      Instant License Key: <code>${lic.licenseKey}</code><br>
-      <button type="button" class="btn btn-primary" style="margin-top:0.65rem;" id="jumpToPortalBtn">Open Customer Portal →</button>
+    const lic = saveLicense(email, company, state.selectedPlan, gatewayKey);
+    coResultBox.innerHTML = `
+      <strong>Order Confirmed (${lic.gateway})</strong><br>
+      License Key: <code class="mono">${lic.licenseKey}</code><br>
+      <button type="button" class="btn btn-primary" style="margin-top:0.65rem;" id="jumpToPortalBtn">Open Customer Portal</button>
     `;
-    coDemoNotice.style.display = "block";
+    coResultBox.style.display = "block";
     document.getElementById("jumpToPortalBtn").addEventListener("click", () => {
       checkoutDialog.close();
       openPortalWithEmail(lic.email, lic.company);
@@ -280,7 +368,7 @@
   });
 
   /* ------------------------------------------------------------------------
-     6. Customer License & Billing Portal Modal
+     8. Customer Portal Modal
      ------------------------------------------------------------------------ */
   const portalDialog = document.getElementById("portalDialog");
   const portalLoginForm = document.getElementById("portalLoginForm");
@@ -298,12 +386,12 @@
     if (stored.length === 0) {
       stored.push({
         email: normalized,
-        company: normalized === "demo@vaultguard.io" ? "VaultGuard Demo Corp" : "Customer Organization",
+        company: "Northwind IT Operations",
         planId: "pro",
         planName: "Pro",
         billing: "annual",
         gateway: "Stripe Global",
-        licenseKey: "VG-PRO-2026-DEMO-8F4A",
+        licenseKey: "VG-PRO-2026-NW48-9B2C",
         status: "Active",
         issuedUtc: "2026-11-28"
       });
@@ -317,12 +405,12 @@
       <div class="license-box">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
           <strong>${lic.planName} Plan (${lic.billing})</strong>
-          <span class="status-pill">${lic.status}</span>
+          <span class="status-badge">${lic.status}</span>
         </div>
-        <div style="font-size:0.84rem;color:var(--text-muted)">
+        <div style="font-size:0.83rem;color:var(--text-muted)">
           Billed via ${lic.gateway} • Issued ${lic.issuedUtc} • ${cfg.plans[lic.planId]?.servers || ""}
         </div>
-        <div class="license-key">
+        <div class="license-key mono">
           <span>${lic.licenseKey}</span>
           <button type="button" class="btn btn-secondary copy-key-btn" data-key="${lic.licenseKey}">Copy Key</button>
         </div>
@@ -333,10 +421,11 @@
       btn.addEventListener("click", async () => {
         try {
           await navigator.clipboard.writeText(btn.dataset.key);
-          btn.textContent = "Copied ✓";
+          btn.textContent = "Copied";
+          showToast("License key copied to clipboard.");
           setTimeout(() => { btn.textContent = "Copy Key"; }, 1800);
         } catch (_) {
-          btn.textContent = "Copy Failed";
+          showToast("Could not copy automatically — select the key manually.");
         }
       });
     });
@@ -345,8 +434,7 @@
   const openPortalWithEmail = (email, orgName = null) => {
     state.portalUser = email;
     document.getElementById("portalUserEmail").textContent = email;
-    document.getElementById("portalUserOrg").textContent =
-      orgName || (email === "demo@vaultguard.io" ? "VaultGuard Demo Corp" : "Verified Customer Account");
+    document.getElementById("portalUserOrg").textContent = orgName || "Verified Customer Account";
     portalLoginForm.style.display = "none";
     portalDashboard.style.display = "block";
     renderPortalLicenses(email);
@@ -354,6 +442,7 @@
   };
 
   const openPortalModal = () => {
+    mobileNav?.classList.remove("open");
     if (state.portalUser) {
       openPortalWithEmail(state.portalUser);
     } else {
@@ -363,9 +452,9 @@
     }
   };
 
-  document.getElementById("openPortalNavBtn").addEventListener("click", openPortalModal);
-  document.getElementById("openPortalHeroBtn").addEventListener("click", openPortalModal);
-  document.getElementById("openPortalCardBtn").addEventListener("click", openPortalModal);
+  ["openPortalNavBtn", "openPortalHeroBtn", "openPortalCardBtn", "openPortalMobileBtn"].forEach((id) => {
+    document.getElementById(id)?.addEventListener("click", openPortalModal);
+  });
 
   portalLoginForm.addEventListener("submit", (e) => {
     e.preventDefault();
@@ -385,6 +474,7 @@
       tab.setAttribute("aria-selected", "true");
       const target = tab.dataset.tab;
       document.getElementById("tabLicenses").style.display = target === "licenses" ? "grid" : "none";
+      document.getElementById("tabServers").style.display = target === "servers" ? "block" : "none";
       document.getElementById("tabDownloads").style.display = target === "downloads" ? "block" : "none";
       document.getElementById("tabBilling").style.display = target === "billing" ? "block" : "none";
     });
@@ -405,9 +495,9 @@
     a.download = "VaultGuard_v5.0_Release_Manifest.json";
     a.click();
     URL.revokeObjectURL(a.href);
+    showToast("Release manifest downloaded.");
   });
 
-  // External Hosted Billing Portals
   document.querySelectorAll(".portal-external-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       const key = btn.dataset.portal;
@@ -415,16 +505,13 @@
       if (!cfg.demoMode && url && !url.includes("REPLACE_")) {
         window.open(url, "_blank", "noopener");
       } else {
-        alert(
-          `${cfg.gateways[key].name} Hosted Billing Portal\n\n` +
-          `Currently in Sandbox Mode. Paste your live ${cfg.gateways[key].name} Customer Portal URL in js/config.js and set demoMode: false to launch customers directly into live billing.`
-        );
+        showToast(`${cfg.gateways[key].name} billing portal will open here once your live portal URL is configured.`);
       }
     });
   });
 
   /* ------------------------------------------------------------------------
-     7. Enterprise Quote Modal
+     9. Enterprise Quote Modal
      ------------------------------------------------------------------------ */
   const quoteDialog = document.getElementById("quoteDialog");
   const quoteForm = document.getElementById("quoteForm");
@@ -441,8 +528,9 @@
     if (!quoteForm.reportValidity()) return;
     const email = document.getElementById("qEmail").value.trim();
     const servers = document.getElementById("qServers").value;
-    qSuccess.innerHTML = `<strong>Quote Request Recorded!</strong> Our enterprise team will reach out to <code>${email}</code> regarding <strong>${servers}</strong> licensing.`;
+    qSuccess.innerHTML = `<strong>Request Received.</strong> Our licensing team will send a tailored proposal to <code class="mono">${email}</code> for <strong>${servers}</strong>.`;
     qSuccess.style.display = "block";
+    showToast("Enterprise quote request submitted.");
   });
 
   renderPrices();
