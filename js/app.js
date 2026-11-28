@@ -14,7 +14,7 @@
   const showToast = (message) => {
     const el = document.createElement("div");
     el.className = "toast";
-    el.innerHTML = `<span>${message}</span>`;
+    const span = document.createElement("span"); span.textContent = message; el.append(span);
     toastContainer.append(el);
     setTimeout(() => el.remove(), 4500);
   };
@@ -355,16 +355,27 @@
     }
 
     const lic = saveLicense(email, company, state.selectedPlan, gatewayKey);
-    coResultBox.innerHTML = `
-      <strong>Order Confirmed (${lic.gateway})</strong><br>
-      License Key: <code class="mono">${lic.licenseKey}</code><br>
-      <button type="button" class="btn btn-primary" style="margin-top:0.65rem;" id="jumpToPortalBtn">Open Customer Portal</button>
-    `;
-    coResultBox.style.display = "block";
-    document.getElementById("jumpToPortalBtn").addEventListener("click", () => {
+    coResultBox.replaceChildren();
+    const coStrong = document.createElement("strong");
+    coStrong.textContent = `Order Confirmed (${lic.gateway})`;
+    const coLine = document.createElement("div");
+    coLine.style.marginTop = "0.25rem";
+    coLine.append("License Key: ");
+    const coCode = document.createElement("code");
+    coCode.className = "mono";
+    coCode.textContent = lic.licenseKey;
+    coLine.append(coCode);
+    const jumpBtn = document.createElement("button");
+    jumpBtn.type = "button";
+    jumpBtn.className = "btn btn-primary";
+    jumpBtn.style.marginTop = "0.65rem";
+    jumpBtn.textContent = "Open Customer Portal";
+    jumpBtn.addEventListener("click", () => {
       checkoutDialog.close();
       openPortalWithEmail(lic.email, lic.company);
     });
+    coResultBox.append(coStrong, coLine, jumpBtn);
+    coResultBox.style.display = "block";
   });
 
   /* ------------------------------------------------------------------------
@@ -401,33 +412,46 @@
 
   const renderPortalLicenses = (email) => {
     const items = getLicensesForEmail(email);
-    tabLicenses.innerHTML = items.map((lic) => `
-      <div class="license-box">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
-          <strong>${lic.planName} Plan (${lic.billing})</strong>
-          <span class="status-badge">${lic.status}</span>
-        </div>
-        <div style="font-size:0.83rem;color:var(--text-muted)">
-          Billed via ${lic.gateway} • Issued ${lic.issuedUtc} • ${cfg.plans[lic.planId]?.servers || ""}
-        </div>
-        <div class="license-key mono">
-          <span>${lic.licenseKey}</span>
-          <button type="button" class="btn btn-secondary copy-key-btn" data-key="${lic.licenseKey}">Copy Key</button>
-        </div>
-      </div>
-    `).join("");
+    tabLicenses.replaceChildren();
+    items.forEach((lic) => {
+      const box = document.createElement("div");
+      box.className = "license-box";
 
-    tabLicenses.querySelectorAll(".copy-key-btn").forEach((btn) => {
-      btn.addEventListener("click", async () => {
+      const topRow = document.createElement("div");
+      topRow.style.cssText = "display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;";
+      const title = document.createElement("strong");
+      title.textContent = `${lic.planName} Plan (${lic.billing})`;
+      const badge = document.createElement("span");
+      badge.className = "status-badge";
+      badge.textContent = lic.status;
+      topRow.append(title, badge);
+
+      const meta = document.createElement("div");
+      meta.style.cssText = "font-size:0.83rem;color:var(--text-muted);";
+      meta.textContent = `Billed via ${lic.gateway} • Issued ${lic.issuedUtc} • ${cfg.plans[lic.planId]?.servers || ""}`;
+
+      const keyRow = document.createElement("div");
+      keyRow.className = "license-key mono";
+      const keySpan = document.createElement("span");
+      keySpan.textContent = lic.licenseKey;
+      const copyBtn = document.createElement("button");
+      copyBtn.type = "button";
+      copyBtn.className = "btn btn-secondary";
+      copyBtn.textContent = "Copy Key";
+      copyBtn.addEventListener("click", async () => {
         try {
-          await navigator.clipboard.writeText(btn.dataset.key);
-          btn.textContent = "Copied";
+          await navigator.clipboard.writeText(lic.licenseKey);
+          copyBtn.textContent = "Copied";
           showToast("License key copied to clipboard.");
-          setTimeout(() => { btn.textContent = "Copy Key"; }, 1800);
+          setTimeout(() => { copyBtn.textContent = "Copy Key"; }, 1800);
         } catch (_) {
           showToast("Could not copy automatically — select the key manually.");
         }
       });
+      keyRow.append(keySpan, copyBtn);
+
+      box.append(topRow, meta, keyRow);
+      tabLicenses.append(box);
     });
   };
 
@@ -523,15 +547,35 @@
   });
   document.getElementById("qCancelBtn").addEventListener("click", () => quoteDialog.close());
 
-  quoteForm.addEventListener("submit", (e) => {
+  quoteForm.addEventListener("submit", async (e) => {
     e.preventDefault();
     if (!quoteForm.reportValidity()) return;
+    if (document.getElementById("qGotcha")?.value) return;
     const email = document.getElementById("qEmail").value.trim();
     const servers = document.getElementById("qServers").value;
-    qSuccess.innerHTML = `<strong>Request Received.</strong> Our licensing team will send a tailored proposal to <code class="mono">${email}</code> for <strong>${servers}</strong>.`;
+
+    if (cfg.leadEndpoint) {
+      try {
+        const res = await fetch(cfg.leadEndpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify({ type: "enterprise_quote", email, servers, currency: state.currency })
+        });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+      } catch (_) {
+        showToast("Could not reach lead endpoint — please use the Contact page.");
+        return;
+      }
+    }
+
+    qSuccess.replaceChildren();
+    const strong = document.createElement("strong");
+    strong.textContent = "Request Received. ";
+    qSuccess.append(strong, `Our licensing team will send a proposal to ${email} for ${servers}.`);
     qSuccess.style.display = "block";
     showToast("Enterprise quote request submitted.");
   });
 
   renderPrices();
 })();
+

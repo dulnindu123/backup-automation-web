@@ -1,0 +1,4 @@
+﻿User-agent: *
+Allow: /
+
+Sitemap: https://dulnindu123.github.io/backup-automation-web/sitemap.xml

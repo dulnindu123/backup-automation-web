@@ -1140,3 +1140,73 @@ dialog::backdrop {
   align-items: flex-start;
   gap: 0.75rem;
 }
+
+/* Legal / Compliance Pages & Footer Navigation */
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.15rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.footer-links a {
+  color: var(--text-muted);
+  font-size: 0.86rem;
+}
+
+.footer-links a:hover {
+  color: var(--text);
+}
+
+.fx-disclaimer {
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-top: 0.9rem;
+}
+
+.legal-main {
+  padding-block: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.legal-article {
+  max-width: 780px;
+  margin-inline: auto;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.5rem, 4vw, 2.75rem);
+}
+
+.legal-article h1 {
+  margin: 0 0 0.4rem;
+  font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+  letter-spacing: -0.025em;
+}
+
+.legal-meta {
+  color: var(--text-muted);
+  font-size: 0.86rem;
+  margin-bottom: 1.75rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.legal-article h2 {
+  margin: 1.85rem 0 0.6rem;
+  font-size: 1.15rem;
+}
+
+.legal-article p,
+.legal-article li {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.legal-article ul {
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 0.4rem;
+}

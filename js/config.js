@@ -9,7 +9,9 @@
 window.VAULTGUARD_CONFIG = {
   brandName: "VaultGuard Backup Automation",
   supportEmail: "support@vaultguard-backup.example",
-  demoMode: true, // Set to false after pasting your live Stripe / Paddle / PayPal URLs
+  demoMode: true,
+  // Optional: Paste a Formspree, Web3Forms, or Google Apps Script webhook URL for live Quote/Contact emails
+  leadEndpoint: "", // Set to false after pasting your live Stripe / Paddle / PayPal URLs
 
   // Supported international display currencies (approximate FX for UI display;
   // final settlement & local VAT/GST are calculated by Stripe / Paddle / PayPal at checkout)
@@ -94,3 +96,4 @@ window.VAULTGUARD_CONFIG = {
     }
   }
 };
+

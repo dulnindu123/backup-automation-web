@@ -1,0 +1,135 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem("color-scheme");
+      document.querySelector('meta[name="color-scheme"]').content = saved ?? "light dark";
+    } catch (_) {}
+  </script>
+  <title>Contact & Support — VaultGuard</title>
+  <meta name="description" content="Contact VaultGuard sales, billing support, and technical engineering.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M12 3l7 4v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V7l7-4z"/><path d="M9 12l2 2 4-4"/></svg>
+        </span>
+        <span>VaultGuard</span>
+      </a>
+      <div class="header-actions">
+        <a class="btn btn-secondary" href="index.html">Back to Home</a>
+        <a class="btn btn-primary" href="index.html#pricing">View Pricing</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="legal-main">
+    <div class="container">
+      <article class="legal-article">
+        <h1>Contact &amp; Support</h1>
+<div class="legal-meta">Sales, Billing, Refunds &amp; Technical Engineering Support</div>
+
+<p>Need help with installation, SQL Server configuration, a 14-day refund request, or Enterprise volume licensing? Send us a message below and our team will respond within 1 business day (4 hours for Pro / 24/7 for Enterprise).</p>
+
+<form id="contactPageForm" novalidate style="display:grid;gap:1rem;margin-top:1.5rem;">
+  <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="visually-hidden" aria-hidden="true">
+
+  <div class="field">
+    <label for="cpName">Your Name</label>
+    <input type="text" id="cpName" name="name" required minlength="2" autocomplete="name" placeholder="Alex Morgan">
+    <div class="error-msg">Error: Enter your name (at least 2 characters).</div>
+  </div>
+
+  <div class="field">
+    <label for="cpEmail">Work Email</label>
+    <span id="cpEmailHint" class="hint">Format: you@company.com</span>
+    <input type="email" id="cpEmail" name="email" required autocomplete="email" aria-describedby="cpEmailHint" placeholder="you@company.com">
+    <div class="error-msg">Error: Enter a valid email address.</div>
+  </div>
+
+  <div class="field">
+    <label for="cpTopic">Topic</label>
+    <select id="cpTopic" name="topic" required>
+      <option value="Technical Support">Technical Support</option>
+      <option value="Billing / Refund Request">Billing / 14-Day Refund Request</option>
+      <option value="Enterprise / MSP Licensing">Enterprise / MSP Licensing</option>
+      <option value="Privacy / Data Request">Privacy / Data Request</option>
+    </select>
+  </div>
+
+  <div class="field">
+    <label for="cpMessage">Message</label>
+    <input type="text" id="cpMessage" name="message" required minlength="10" placeholder="Include your order ID or server count if applicable">
+    <div class="error-msg">Error: Please enter a brief message (at least 10 characters).</div>
+  </div>
+
+  <div id="cpResult" class="notice-box" style="display:none;"></div>
+
+  <div>
+    <button type="submit" class="btn btn-primary btn-lg">Send Message</button>
+  </div>
+</form>
+
+<script src="js/config.js"></script>
+<script>
+  (() => {
+    const form = document.getElementById("contactPageForm");
+    const result = document.getElementById("cpResult");
+    const cfg = window.VAULTGUARD_CONFIG || {};
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      if (form.querySelector('[name="_gotcha"]').value) return;
+      const payload = {
+        name: document.getElementById("cpName").value.trim(),
+        email: document.getElementById("cpEmail").value.trim(),
+        topic: document.getElementById("cpTopic").value,
+        message: document.getElementById("cpMessage").value.trim()
+      };
+      if (cfg.leadEndpoint) {
+        try {
+          const res = await fetch(cfg.leadEndpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          result.textContent = "Message sent! Our support team will reply to " + payload.email + ".";
+          result.style.display = "block";
+          form.reset();
+          return;
+        } catch (_) {}
+      }
+      result.textContent = "Request recorded for " + payload.email + ". To receive live inbox notifications, add your Formspree/Web3Forms URL to leadEndpoint in js/config.js.";
+      result.style.display = "block";
+    });
+  })();
+</script>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>VaultGuard</strong> — Automated SQL Server &amp; Windows Backup Platform</div>
+      <ul class="footer-links">
+        <li><a href="terms.html">Terms of Service</a></li>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="refunds.html">Refund Policy</a></li>
+        <li><a href="contact.html">Contact &amp; Support</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

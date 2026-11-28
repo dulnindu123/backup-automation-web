@@ -12,6 +12,12 @@
   </script>
   <title>VaultGuard — Automated SQL Server &amp; Windows Backup Platform</title>
   <meta name="description" content="Automated SQL Server backups, index maintenance, DBCC verification, and offsite cloud sync for Windows Server. Worldwide licensing via Stripe, Paddle, and PayPal.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="VaultGuard — Automated SQL Server &amp; Windows Backup Platform">
+  <meta property="og:description" content="Schedule verified SQL backups, index maintenance, DBCC checks, and encrypted offsite cloud sync across every Windows server.">
+  <meta property="og:url" content="https://dulnindu123.github.io/backup-automation-web/">
+  <meta name="twitter:card" content="summary">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
@@ -307,6 +313,7 @@
           <span><svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/></svg>Paddle / Lemon Squeezy (190+ Countries VAT/GST)</span>
           <span><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>PayPal Worldwide</span>
         </div>
+        <p id="fxDisclaimer" class="fx-disclaimer">Displayed prices are in USD. Local currency estimates update dynamically; final total and applicable local VAT/GST are calculated at checkout.</p>
       </div>
     </section>
 
@@ -465,7 +472,12 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div><strong>VaultGuard</strong> — Automated SQL Server &amp; Windows Backup Platform</div>
-      <div>Secure Global Checkout via Stripe, Paddle &amp; PayPal</div>
+      <ul class="footer-links">
+        <li><a href="terms.html">Terms of Service</a></li>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="refunds.html">Refund Policy</a></li>
+        <li><a href="contact.html">Contact &amp; Support</a></li>
+      </ul>
     </div>
   </footer>
 
@@ -656,7 +668,7 @@
         </button>
       </form>
     </div>
-    <form id="quoteForm" novalidate>
+    <form id="quoteForm" novalidate><input type="text" id="qGotcha" name="_gotcha" tabindex="-1" autocomplete="off" class="visually-hidden" aria-hidden="true">
       <div class="dialog-body">
         <div class="field">
           <label for="qEmail">Business Email</label>
@@ -685,3 +697,4 @@
   <script src="js/app.js"></script>
 </body>
 </html>
+

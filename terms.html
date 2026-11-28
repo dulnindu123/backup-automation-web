@@ -1,0 +1,79 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem("color-scheme");
+      document.querySelector('meta[name="color-scheme"]').content = saved ?? "light dark";
+    } catch (_) {}
+  </script>
+  <title>Terms of Service — VaultGuard</title>
+  <meta name="description" content="VaultGuard Backup Automation Terms of Service and software licensing terms.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M12 3l7 4v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V7l7-4z"/><path d="M9 12l2 2 4-4"/></svg>
+        </span>
+        <span>VaultGuard</span>
+      </a>
+      <div class="header-actions">
+        <a class="btn btn-secondary" href="index.html">Back to Home</a>
+        <a class="btn btn-primary" href="index.html#pricing">View Pricing</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="legal-main">
+    <div class="container">
+      <article class="legal-article">
+        <h1>Terms of Service</h1>
+<div class="legal-meta">Last Updated: November 28, 2026 • Applies to VaultGuard Backup Automation software, website, and customer portals.</div>
+
+<h2>1. Software License Grant</h2>
+<p>Subject to timely payment of applicable subscription fees, VaultGuard grants you a non-exclusive, non-transferable, revocable license to deploy and operate the VaultGuard Backup Automation software on the number of Windows / SQL Server instances permitted by your active plan (Starter: up to 2 servers; Pro: up to 10 servers; Enterprise: unlimited servers within your organization).</p>
+
+<h2>2. Subscriptions, Billing &amp; Taxes</h2>
+<p>Subscriptions renew automatically on a monthly or annual basis unless cancelled prior to the next billing date via your self-service billing portal. International payments and applicable sales tax, VAT, or GST are processed securely by our authorized payment partners (Stripe, Paddle / Lemon Squeezy, or PayPal).</p>
+
+<h2>3. Acceptable Use &amp; Restrictions</h2>
+<ul>
+  <li>You may not share, resell, or redistribute license keys outside your licensed organization (unless covered under an Enterprise MSP agreement).</li>
+  <li>You may not attempt to bypass server-seat limits, reverse-engineer license checks, or abuse hosted portal endpoints.</li>
+</ul>
+
+<h2>4. Customer Backup Responsibility</h2>
+<p>VaultGuard automates SQL Server backups, integrity checks, and offsite sync according to your configuration. You remain responsible for periodically testing full database restores into a non-production environment and maintaining valid offsite storage credentials.</p>
+
+<h2>5. Limitation of Liability</h2>
+<p>To the maximum extent permitted by applicable law, VaultGuard is provided "as is" and our aggregate liability for any claim arising out of or relating to the service shall not exceed the total fees paid by you in the twelve (12) months preceding the claim.</p>
+
+<h2>6. Contact</h2>
+<p>Questions regarding these terms may be submitted via our <a href="contact.html">Contact &amp; Support</a> page.</p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>VaultGuard</strong> — Automated SQL Server &amp; Windows Backup Platform</div>
+      <ul class="footer-links">
+        <li><a href="terms.html">Terms of Service</a></li>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="refunds.html">Refund Policy</a></li>
+        <li><a href="contact.html">Contact &amp; Support</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

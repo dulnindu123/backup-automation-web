@@ -1,0 +1,76 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem("color-scheme");
+      document.querySelector('meta[name="color-scheme"]').content = saved ?? "light dark";
+    } catch (_) {}
+  </script>
+  <title>Privacy Policy — VaultGuard</title>
+  <meta name="description" content="VaultGuard Privacy Policy covering GDPR, CCPA, payment processing, and server telemetry.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M12 3l7 4v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V7l7-4z"/><path d="M9 12l2 2 4-4"/></svg>
+        </span>
+        <span>VaultGuard</span>
+      </a>
+      <div class="header-actions">
+        <a class="btn btn-secondary" href="index.html">Back to Home</a>
+        <a class="btn btn-primary" href="index.html#pricing">View Pricing</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="legal-main">
+    <div class="container">
+      <article class="legal-article">
+        <h1>Privacy Policy</h1>
+<div class="legal-meta">Last Updated: November 28, 2026 • GDPR &amp; CCPA Compliant</div>
+
+<h2>1. Data We Collect</h2>
+<ul>
+  <li><strong>Account &amp; Billing Metadata:</strong> Work email address, organization name, subscription tier, and invoice status provided during checkout.</li>
+  <li><strong>Operational Server Telemetry (When Connected):</strong> Backup pass/fail status, duration, storage free-space metrics, and check-in timestamps. We never inspect or collect the contents of your SQL Server business tables or backup `.bak` files.</li>
+</ul>
+
+<h2>2. Payment Card Security</h2>
+<p>We <strong>never</strong> collect, view, or store your payment card numbers or CVV codes. All payment transactions are handled exclusively by PCI-DSS Level 1 payment processors (Stripe, Paddle / Lemon Squeezy, or PayPal).</p>
+
+<h2>3. How We Use Information</h2>
+<p>We use your information strictly to issue and validate software licenses, deliver signed software updates, send SLA failure alerts, provide technical support, and comply with international tax and accounting obligations.</p>
+
+<h2>4. Data Retention &amp; Deletion Rights</h2>
+<p>You may request access, correction, export, or deletion of your account data at any time via our <a href="contact.html">Contact &amp; Support</a> page. We retain tax and invoice records only as required by applicable law.</p>
+
+<h2>5. Cookies &amp; Local Storage</h2>
+<p>Our website uses minimal browser local storage solely to remember your light/dark color theme preference and portal session state. We do not sell personal data or run third-party ad trackers.</p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>VaultGuard</strong> — Automated SQL Server &amp; Windows Backup Platform</div>
+      <ul class="footer-links">
+        <li><a href="terms.html">Terms of Service</a></li>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="refunds.html">Refund Policy</a></li>
+        <li><a href="contact.html">Contact &amp; Support</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
